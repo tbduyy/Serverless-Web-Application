@@ -1,6 +1,6 @@
 // Configuration
 // In Week 2, you will replace this with your API Gateway endpoint
-const API_BASE_URL = 'https://api.example.com'; // Placeholder
+const API_BASE_URL = 'https://r5pmbbr7s3.execute-api.ap-southeast-1.amazonaws.com/prod';
 const USER_ID = 'test-user-123'; // Hardcoded for Demo purposes
 
 // DOM Elements
@@ -31,11 +31,12 @@ async function fetchTasks() {
     taskList.innerHTML = '<div class="loading-state">Loading tasks...</div>';
     try {
         // Uncomment once API is ready:
-        // const response = await fetch(`${API_BASE_URL}/tasks?userId=${USER_ID}`);
-        // if (!response.ok) throw new Error('Failed to fetch tasks');
-        // tasks = await response.json();
+        const response = await fetch(`${API_BASE_URL}/tasks?userId=${USER_ID}`);
+        if (!response.ok) throw new Error('Failed to fetch tasks');
+        tasks = await response.json();
         
         // Mock data for Week 1 local testing:
+        /*
         if (tasks.length === 0 && !window.hasFetched) {
             tasks = [
                 { taskId: '1', title: 'Complete Cloud Architecture Demo', description: 'Setup DynamoDB and Lambdas', dueDate: '2025-06-15', priority: 'high', status: 'pending' },
@@ -43,6 +44,7 @@ async function fetchTasks() {
             ];
             window.hasFetched = true;
         }
+        */
         
         renderTasks();
     } catch (error) {
@@ -64,12 +66,12 @@ async function createTask(taskData) {
         };
 
         // Uncomment once API is ready:
-        // const response = await fetch(`${API_BASE_URL}/tasks`, {
-        //     method: 'POST',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify(newTask)
-        // });
-        // if (!response.ok) throw new Error('Failed to create task');
+        const response = await fetch(`${API_BASE_URL}/tasks`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newTask)
+        });
+        if (!response.ok) throw new Error('Failed to create task');
         
         tasks.unshift(newTask);
         renderTasks();
@@ -87,12 +89,12 @@ async function updateTaskStatus(taskId, currentStatus) {
         const newStatus = currentStatus === 'pending' ? 'done' : 'pending';
         
         // Uncomment once API is ready:
-        // const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
-        //     method: 'PUT',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify({ status: newStatus, userId: USER_ID })
-        // });
-        // if (!response.ok) throw new Error('Failed to update task');
+        const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: newStatus, userId: USER_ID })
+        });
+        if (!response.ok) throw new Error('Failed to update task');
         
         const taskIndex = tasks.findIndex(t => t.taskId === taskId);
         if (taskIndex > -1) {
@@ -112,12 +114,12 @@ async function deleteTask(taskId) {
     
     try {
         // Uncomment once API is ready:
-        // const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
-        //     method: 'DELETE',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify({ userId: USER_ID })
-        // });
-        // if (!response.ok) throw new Error('Failed to delete task');
+        const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: USER_ID })
+        });
+        if (!response.ok) throw new Error('Failed to delete task');
         
         tasks = tasks.filter(t => t.taskId !== taskId);
         renderTasks();
